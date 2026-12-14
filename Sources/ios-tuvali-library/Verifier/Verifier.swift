@@ -14,7 +14,8 @@ public class Verifier: NSObject {
     // iOS cannot advertise service data, so a fresh name per session is how wallets tell verifiers apart
     @available(iOS 13.0, *)
     public func startAdvertisement(_ advIdentifier: String) -> String {
-        bleCommunicator?.stop()
+        // Replacing the session is not a disconnect: reporting one sends the app straight back to "connection lost"
+        bleCommunicator?.stop(notifyDisconnect: false)
         let name = Self.freshAdvertisementName()
         let communicator = VerifierBleCommunicator(eventEmitter: eventEmitter)
         bleCommunicator = communicator

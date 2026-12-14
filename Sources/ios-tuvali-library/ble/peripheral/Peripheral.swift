@@ -37,13 +37,15 @@ class Peripheral: NSObject {
         }
     }
 
-    func stop() {
+    func stop(notifyDisconnect: Bool = true) {
         peripheralManager.stopAdvertising()
         peripheralManager.removeAllServices()
         serviceAdded = false
         characteristics.removeAll()
         subscriptions.removeAll()
-        verifierDelegate?.onDeviceDisconnected()
+        if notifyDisconnect {
+            verifierDelegate?.onDeviceDisconnected()
+        }
     }
 
     func setupPeripheralsAndStartAdvertising() {

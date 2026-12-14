@@ -22,9 +22,9 @@ class VerifierBleCommunicator: NSObject {
         peripheral.start(advertisementName: advIdentifier, delegate: self)
     }
 
-    func stop() {
+    func stop(notifyDisconnect: Bool = true) {
         secretsTranslator = nil
-        peripheral.stop()
+        peripheral.stop(notifyDisconnect: notifyDisconnect)
     }
 
     private func rejectSession(_ message: String) {
