@@ -14,6 +14,16 @@ final class VerifierSafetyTests: XCTestCase {
         }
     }
 
+    func testCreatingAVerifierKeepsTheWalletErrorHandler() {
+        var walletHandlerCalled = false
+        ErrorHandler.sharedInstance.setOnError { _, _ in walletHandlerCalled = true }
+        _ = Verifier()
+
+        ErrorHandler.sharedInstance.handleException(type: .walletException, error: .responseTransferFailure)
+
+        XCTAssertTrue(walletHandlerCalled)
+    }
+
     func testInvalidPeerKeysThrowInsteadOfCrashing() {
         let verifier = VerifierCryptoBoxImpl()
         for key in [Data(), Data(repeating: 0, count: 31), Data(repeating: 0, count: 32)] {
