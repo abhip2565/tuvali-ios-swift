@@ -6,11 +6,6 @@ public class Verifier: NSObject {
     private var bleCommunicator: VerifierBleCommunicator?
     private let eventEmitter = EventEmitter.sharedInstance
 
-    public override init() {
-        super.init()
-        ErrorHandler.sharedInstance.setOnError(onError: self.handleError)
-    }
-
     // iOS cannot advertise service data, so a fresh name per session is how wallets tell verifiers apart
     @available(iOS 13.0, *)
     public func startAdvertisement(_ advIdentifier: String) -> String {
@@ -79,9 +74,5 @@ public class Verifier: NSObject {
             "name": "verifier",
             "platform": "ios"
         ]
-    }
-
-    private func handleError(_ message: String, _ code: String) {
-        eventEmitter.emitErrorEvent(message: message, code: code)
     }
 }
